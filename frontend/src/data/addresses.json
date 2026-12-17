@@ -1,0 +1,24 @@
+[
+  {
+    "id": "addr-1",
+    "fullName": "Divyansh Agrawal",
+    "phone": "9876543210",
+    "line1": "42, Maple Residency, 3rd Floor",
+    "line2": "Near City Park Metro",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pincode": "560001",
+    "isDefault": true
+  },
+  {
+    "id": "addr-2",
+    "fullName": "Divyansh Agrawal",
+    "phone": "9876543210",
+    "line1": "15-B, Lakeview Apartments",
+    "line2": "Bandra West",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400050",
+    "isDefault": false
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "p01",
+    "brand": "Loom & Loom",
+    "name": "Handloom Cotton Kurta",
+    "description": "Breathable handloom cotton kurta with subtle tonal embroidery. Ideal for everyday ease.",
+    "category": "Apparel",
+    "price": 1899,
+    "mrp": 2799,
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true },
+      { "id": "xl", "label": "XL", "inStock": false }
+    ],
+    "tags": ["handloom", "cotton"]
+  },
+  {
+    "id": "p02",
+    "brand": "Terra Foot",
+    "name": "Minimal Leather Sneakers",
+    "description": "Clean white leather sneakers with a cushioned sole for all-day walks across the city.",
+    "category": "Footwear",
+    "price": 3499,
+    "mrp": 4999,
+    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80",
+    "variantType": "UK Size",
+    "variants": [
+      { "id": "uk7", "label": "UK 7", "inStock": true },
+      { "id": "uk8", "label": "UK 8", "inStock": true },
+      { "id": "uk9", "label": "UK 9", "inStock": true },
+      { "id": "uk10", "label": "UK 10", "inStock": true }
+    ],
+    "tags": ["sneakers", "leather"]
+  },
+  {
+    "id": "p03",
+    "brand": "Atelier Clay",
+    "name": "Speckled Ceramic Dinner Set",
+    "description": "Four-piece speckled stoneware set — plates and bowls for unhurried weekend meals.",
+    "category": "Home",
+    "price": 2499,
+    "mrp": 3299,
+    "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
+    "variantType": "Set",
+    "variants": [
+      { "id": "4pc", "label": "4-piece", "inStock": true },
+      { "id": "8pc", "label": "8-piece", "inStock": true }
+    ],
+    "tags": ["ceramic", "dining"]
+  },
+  {
+    "id": "p04",
+    "brand": "Nimbus Wear",
+    "name": "Oversized Linen Shirt",
+    "description": "Relaxed linen shirt in warm sand — soft structure, easy drape, year-round staple.",
+    "category": "Apparel",
+    "price": 2199,
+    "mrp": 2999,
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b85?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true },
+      { "id": "xl", "label": "XL", "inStock": true }
+    ],
+    "tags": ["linen", "shirt"]
+  },
+  {
+    "id": "p05",
+    "brand": "Kalaa Form",
+    "name": "Brass Temple Pendant",
+    "description": "Hand-finished brass pendant on an adjustable cord — quiet statement jewellery.",
+    "category": "Accessories",
+    "price": 1299,
+    "mrp": 1799,
+    "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+    "variantType": "Finish",
+    "variants": [
+      { "id": "antique", "label": "Antique Brass", "inStock": true },
+      { "id": "polished", "label": "Polished Brass", "inStock": true }
+    ],
+    "tags": ["jewellery", "brass"]
+  },
+  {
+    "id": "p06",
+    "brand": "Palm Grove",
+    "name": "Woven Jute Tote",
+    "description": "Sturdy jute tote with leather handles — market runs, weekend getaways, daily carry.",
+    "category": "Accessories",
+    "price": 999,
+    "mrp": 1499,
+    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80",
+    "variantType": "Colour",
+    "variants": [
+      { "id": "natural", "label": "Natural", "inStock": true },
+      { "id": "indigo", "label": "Indigo", "inStock": true },
+      { "id": "terracotta", "label": "Terracotta", "inStock": false }
+    ],
+    "tags": ["bag", "jute"]
+  },
+  {
+    "id": "p07",
+    "brand": "Solace Rituals",
+    "name": "Sandalwood Bath Oil",
+    "description": "Warm sandalwood and vetiver bath oil in a refillable amber bottle. 100ml.",
+    "category": "Wellness",
+    "price": 1499,
+    "mrp": 1899,
+    "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "50ml", "label": "50ml", "inStock": true },
+      { "id": "100ml", "label": "100ml", "inStock": true }
+    ],
+    "tags": ["wellness", "oil"]
+  },
+  {
+    "id": "p08",
+    "brand": "North Trail",
+    "name": "Canvas Weekend Boots",
+    "description": "Waxed canvas boots with rubber soles — built for hill stations and monsoon pavements.",
+    "category": "Footwear",
+    "price": 4299,
+    "mrp": 5999,
+    "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80",
+    "variantType": "UK Size",
+    "variants": [
+      { "id": "uk7", "label": "UK 7", "inStock": true },
+      { "id": "uk8", "label": "UK 8", "inStock": true },
+      { "id": "uk9", "label": "UK 9", "inStock": true },
+      { "id": "uk10", "label": "UK 10", "inStock": false }
+    ],
+    "tags": ["boots", "canvas"]
+  },
+  {
+    "id": "p09",
+    "brand": "Studio Dusk",
+    "name": "Indigo Block-Print Scarf",
+    "description": "Hand block-printed cotton scarf in deep indigo — light enough for summers, layered for winters.",
+    "category": "Accessories",
+    "price": 899,
+    "mrp": 1299,
+    "image": "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=800&q=80",
+    "variantType": "Pattern",
+    "variants": [
+      { "id": "geometric", "label": "Geometric", "inStock": true },
+      { "id": "floral", "label": "Floral", "inStock": true }
+    ],
+    "tags": ["scarf", "blockprint"]
+  },
+  {
+    "id": "p10",
+    "brand": "Hearth & Co",
+    "name": "Hand-Thrown Mug Pair",
+    "description": "Two irregular ceramic mugs with a soft matte glaze — morning chai, perfected.",
+    "category": "Home",
+    "price": 1199,
+    "mrp": 1599,
+    "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcc036?w=800&q=80",
+    "variantType": "Glaze",
+    "variants": [
+      { "id": "cream", "label": "Cream", "inStock": true },
+      { "id": "sage", "label": "Sage", "inStock": true },
+      { "id": "charcoal", "label": "Charcoal", "inStock": true }
+    ],
+    "tags": ["ceramic", "mugs"]
+  },
+  {
+    "id": "p11",
+    "brand": "River Bend",
+    "name": "Relaxed Cotton Trousers",
+    "description": "Wide-leg cotton trousers with an elastic waist — soft structure for slow mornings.",
+    "category": "Apparel",
+    "price": 2499,
+    "mrp": 3499,
+    "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "28", "label": "28", "inStock": true },
+      { "id": "30", "label": "30", "inStock": true },
+      { "id": "32", "label": "32", "inStock": true },
+      { "id": "34", "label": "34", "inStock": true }
+    ],
+    "tags": ["trousers", "cotton"]
+  },
+  {
+    "id": "p12",
+    "brand": "Quiet Hour",
+    "name": "Soy Candle — Rain & Cedar",
+    "description": "Slow-burn soy candle with notes of rain-soaked cedar and soft musk. 200g.",
+    "category": "Home",
+    "price": 799,
+    "mrp": 1099,
+    "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80",
+    "variantType": "Scent",
+    "variants": [
+      { "id": "rain", "label": "Rain & Cedar", "inStock": true },
+      { "id": "jasmine", "label": "Night Jasmine", "inStock": true },
+      { "id": "citrus", "label": "Citrus Grove", "inStock": true }
+    ],
+    "tags": ["candle", "home"]
+  },
+  {
+    "id": "p13",
+    "brand": "Aarohi Yoga",
+    "name": "Organic Cotton Yoga Mat",
+    "description": "Natural rubber base with organic cotton cover — grippy, quiet, travel-friendly.",
+    "category": "Wellness",
+    "price": 2799,
+    "mrp": 3999,
+    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80",
+    "variantType": "Colour",
+    "variants": [
+      { "id": "sand", "label": "Sand", "inStock": true },
+      { "id": "olive", "label": "Olive", "inStock": true },
+      { "id": "slate", "label": "Slate", "inStock": false }
+    ],
+    "tags": ["yoga", "mat"]
+  },
+  {
+    "id": "p14",
+    "brand": "Coastal Form",
+    "name": "Rattan Desk Lamp",
+    "description": "Warm rattan shade on a solid wood base — soft ambient light for reading corners.",
+    "category": "Home",
+    "price": 3299,
+    "mrp": 4499,
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
+    "variantType": "Base",
+    "variants": [
+      { "id": "teak", "label": "Teak", "inStock": true },
+      { "id": "oak", "label": "Oak", "inStock": true }
+    ],
+    "tags": ["lamp", "rattan"]
+  }
+]

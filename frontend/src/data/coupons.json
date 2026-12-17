@@ -1,0 +1,58 @@
+[
+  {
+    "code": "WELCOME200",
+    "title": "Welcome Offer",
+    "description": "Flat ₹200 off on your first big haul. Perfect for stocking up on essentials.",
+    "minOrderValue": 999,
+    "expiryDate": "2027-12-31",
+    "discountType": "flat",
+    "discountValue": 200
+  },
+  {
+    "code": "SAVE15",
+    "title": "Save Fifteen",
+    "description": "15% off your order, capped at ₹300. Great for mid-sized baskets.",
+    "minOrderValue": 1499,
+    "expiryDate": "2027-12-31",
+    "discountType": "percentage",
+    "discountValue": 15,
+    "maxDiscount": 300
+  },
+  {
+    "code": "QUICK100",
+    "title": "Quick Hundred",
+    "description": "Flat ₹100 off when you spend ₹499 or more.",
+    "minOrderValue": 499,
+    "expiryDate": "2027-12-31",
+    "discountType": "flat",
+    "discountValue": 100
+  },
+  {
+    "code": "FESTIVE20",
+    "title": "Festive Twenty",
+    "description": "20% off festive picks, up to ₹500. Stack your favourites.",
+    "minOrderValue": 2499,
+    "expiryDate": "2027-12-31",
+    "discountType": "percentage",
+    "discountValue": 20,
+    "maxDiscount": 500
+  },
+  {
+    "code": "MEGA300",
+    "title": "Mega Three Hundred",
+    "description": "Flat ₹300 off on premium carts above ₹1,999.",
+    "minOrderValue": 1999,
+    "expiryDate": "2027-12-31",
+    "discountType": "flat",
+    "discountValue": 300
+  },
+  {
+    "code": "EXPIRED50",
+    "title": "Expired Demo",
+    "description": "This coupon has expired — used to demonstrate unavailable state.",
+    "minOrderValue": 100,
+    "expiryDate": "2024-01-01",
+    "discountType": "flat",
+    "discountValue": 50
+  }
+]
