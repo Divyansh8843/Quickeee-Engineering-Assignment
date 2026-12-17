@@ -1,13 +1,13 @@
 [
   {
     "id": "p01",
-    "brand": "Loom & Loom",
-    "name": "Handloom Cotton Kurta",
-    "description": "Breathable handloom cotton kurta with subtle tonal embroidery. Ideal for everyday ease.",
-    "category": "Apparel",
-    "price": 1899,
-    "mrp": 2799,
-    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80",
+    "brand": "Tokyo Talkies",
+    "name": "Puff Sleeve Cotton Top",
+    "description": "Everyday cotton top with soft puff sleeves — brunch to city errands.",
+    "category": "Women",
+    "price": 749,
+    "mrp": 2299,
+    "image": "https://images.unsplash.com/photo-1485230405346-71acb9518d9c?w=800&q=80",
     "variantType": "Size",
     "variants": [
       { "id": "s", "label": "S", "inStock": true },
@@ -15,50 +15,16 @@
       { "id": "l", "label": "L", "inStock": true },
       { "id": "xl", "label": "XL", "inStock": false }
     ],
-    "tags": ["handloom", "cotton"]
+    "tags": ["tops", "sale"]
   },
   {
     "id": "p02",
-    "brand": "Terra Foot",
-    "name": "Minimal Leather Sneakers",
-    "description": "Clean white leather sneakers with a cushioned sole for all-day walks across the city.",
-    "category": "Footwear",
-    "price": 3499,
-    "mrp": 4999,
-    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80",
-    "variantType": "UK Size",
-    "variants": [
-      { "id": "uk7", "label": "UK 7", "inStock": true },
-      { "id": "uk8", "label": "UK 8", "inStock": true },
-      { "id": "uk9", "label": "UK 9", "inStock": true },
-      { "id": "uk10", "label": "UK 10", "inStock": true }
-    ],
-    "tags": ["sneakers", "leather"]
-  },
-  {
-    "id": "p03",
-    "brand": "Atelier Clay",
-    "name": "Speckled Ceramic Dinner Set",
-    "description": "Four-piece speckled stoneware set — plates and bowls for unhurried weekend meals.",
-    "category": "Home",
-    "price": 2499,
-    "mrp": 3299,
-    "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
-    "variantType": "Set",
-    "variants": [
-      { "id": "4pc", "label": "4-piece", "inStock": true },
-      { "id": "8pc", "label": "8-piece", "inStock": true }
-    ],
-    "tags": ["ceramic", "dining"]
-  },
-  {
-    "id": "p04",
-    "brand": "Nimbus Wear",
-    "name": "Oversized Linen Shirt",
-    "description": "Relaxed linen shirt in warm sand — soft structure, easy drape, year-round staple.",
-    "category": "Apparel",
-    "price": 2199,
-    "mrp": 2999,
+    "brand": "Cahoot",
+    "name": "Men's Regular Fit Casual Shirt",
+    "description": "Clean regular-fit shirt in breathable cotton — office to weekend.",
+    "category": "Men",
+    "price": 899,
+    "mrp": 1899,
     "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b85?w=800&q=80",
     "variantType": "Size",
     "variants": [
@@ -67,174 +33,210 @@
       { "id": "l", "label": "L", "inStock": true },
       { "id": "xl", "label": "XL", "inStock": true }
     ],
-    "tags": ["linen", "shirt"]
+    "tags": ["shirts", "men"]
+  },
+  {
+    "id": "p03",
+    "brand": "Diamondlady",
+    "name": "Rosaline Slit Dress",
+    "description": "Party-ready slit dress with soft drape — nights out and celebrations.",
+    "category": "Women",
+    "price": 1999,
+    "mrp": 2999,
+    "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "xs", "label": "XS", "inStock": true },
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true }
+    ],
+    "tags": ["dresses", "party"]
+  },
+  {
+    "id": "p04",
+    "brand": "Highlander",
+    "name": "Loose Baggy Fit Jeans",
+    "description": "Clean-look baggy jeans with easy stretch — street energy staple.",
+    "category": "Men",
+    "price": 849,
+    "mrp": 2399,
+    "image": "https://images.unsplash.com/photo-1542272454315-7f6b180529bd?w=800&q=80",
+    "variantType": "Waist",
+    "variants": [
+      { "id": "30", "label": "30", "inStock": true },
+      { "id": "32", "label": "32", "inStock": true },
+      { "id": "34", "label": "34", "inStock": true },
+      { "id": "36", "label": "36", "inStock": false }
+    ],
+    "tags": ["jeans", "denim"]
   },
   {
     "id": "p05",
-    "brand": "Kalaa Form",
-    "name": "Brass Temple Pendant",
-    "description": "Hand-finished brass pendant on an adjustable cord — quiet statement jewellery.",
-    "category": "Accessories",
-    "price": 1299,
-    "mrp": 1799,
-    "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
-    "variantType": "Finish",
-    "variants": [
-      { "id": "antique", "label": "Antique Brass", "inStock": true },
-      { "id": "polished", "label": "Polished Brass", "inStock": true }
-    ],
-    "tags": ["jewellery", "brass"]
-  },
-  {
-    "id": "p06",
-    "brand": "Palm Grove",
-    "name": "Woven Jute Tote",
-    "description": "Sturdy jute tote with leather handles — market runs, weekend getaways, daily carry.",
-    "category": "Accessories",
-    "price": 999,
-    "mrp": 1499,
-    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80",
-    "variantType": "Colour",
-    "variants": [
-      { "id": "natural", "label": "Natural", "inStock": true },
-      { "id": "indigo", "label": "Indigo", "inStock": true },
-      { "id": "terracotta", "label": "Terracotta", "inStock": false }
-    ],
-    "tags": ["bag", "jute"]
-  },
-  {
-    "id": "p07",
-    "brand": "Solace Rituals",
-    "name": "Sandalwood Bath Oil",
-    "description": "Warm sandalwood and vetiver bath oil in a refillable amber bottle. 100ml.",
-    "category": "Wellness",
-    "price": 1499,
-    "mrp": 1899,
-    "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80",
+    "brand": "Mykonos",
+    "name": "Inception Extrait De Parfum 50ml",
+    "description": "Unisex extrait with warm woody notes — bestsellers from Beauty.",
+    "category": "Beauty",
+    "price": 2100,
+    "mrp": 3000,
+    "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80",
     "variantType": "Size",
     "variants": [
       { "id": "50ml", "label": "50ml", "inStock": true },
       { "id": "100ml", "label": "100ml", "inStock": true }
     ],
-    "tags": ["wellness", "oil"]
+    "tags": ["perfume", "beauty"]
+  },
+  {
+    "id": "p06",
+    "brand": "Lattafa",
+    "name": "Khamrah Eau De Parfum",
+    "description": "Sweet spicy unisex scent — gifting pick and beauty bestseller.",
+    "category": "Beauty",
+    "price": 3850,
+    "mrp": 5500,
+    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "100ml", "label": "100ml", "inStock": true }
+    ],
+    "tags": ["perfume", "gift"]
+  },
+  {
+    "id": "p07",
+    "brand": "Studio Loom",
+    "name": "Handloom Kurta Set",
+    "description": "Breathable handloom kurta with soft tonal weave — ethnic essential.",
+    "category": "Ethnic",
+    "price": 1899,
+    "mrp": 2799,
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80",
+    "variantType": "Size",
+    "variants": [
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true },
+      { "id": "xl", "label": "XL", "inStock": true }
+    ],
+    "tags": ["ethnic", "kurta"]
   },
   {
     "id": "p08",
-    "brand": "North Trail",
-    "name": "Canvas Weekend Boots",
-    "description": "Waxed canvas boots with rubber soles — built for hill stations and monsoon pavements.",
+    "brand": "Tao Paris",
+    "name": "Kolhapuri Tie-Up Sandals",
+    "description": "Genuine leather Kolhapuris with tie-up detail — festive footwear.",
     "category": "Footwear",
-    "price": 4299,
-    "mrp": 5999,
-    "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80",
+    "price": 3493,
+    "mrp": 4990,
+    "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
     "variantType": "UK Size",
     "variants": [
+      { "id": "uk5", "label": "UK 5", "inStock": true },
+      { "id": "uk6", "label": "UK 6", "inStock": true },
       { "id": "uk7", "label": "UK 7", "inStock": true },
-      { "id": "uk8", "label": "UK 8", "inStock": true },
-      { "id": "uk9", "label": "UK 9", "inStock": true },
-      { "id": "uk10", "label": "UK 10", "inStock": false }
+      { "id": "uk8", "label": "UK 8", "inStock": false }
     ],
-    "tags": ["boots", "canvas"]
+    "tags": ["sandals", "ethnic"]
   },
   {
     "id": "p09",
-    "brand": "Studio Dusk",
-    "name": "Indigo Block-Print Scarf",
-    "description": "Hand block-printed cotton scarf in deep indigo — light enough for summers, layered for winters.",
-    "category": "Accessories",
-    "price": 899,
-    "mrp": 1299,
-    "image": "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=800&q=80",
-    "variantType": "Pattern",
+    "brand": "COLOR CAPITAL",
+    "name": "Polka Dot Satin Top",
+    "description": "Satin polka top with soft sheen — date night ready.",
+    "category": "Women",
+    "price": 890,
+    "mrp": 1490,
+    "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=800&q=80",
+    "variantType": "Size",
     "variants": [
-      { "id": "geometric", "label": "Geometric", "inStock": true },
-      { "id": "floral", "label": "Floral", "inStock": true }
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true }
     ],
-    "tags": ["scarf", "blockprint"]
+    "tags": ["tops", "satin"]
   },
   {
     "id": "p10",
-    "brand": "Hearth & Co",
-    "name": "Hand-Thrown Mug Pair",
-    "description": "Two irregular ceramic mugs with a soft matte glaze — morning chai, perfected.",
-    "category": "Home",
-    "price": 1199,
+    "brand": "RIGO",
+    "name": "Waffle Knit Polo T-Shirt",
+    "description": "Olive waffle-knit polo — lowkey luxe casual.",
+    "category": "Men",
+    "price": 471,
     "mrp": 1599,
-    "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcc036?w=800&q=80",
-    "variantType": "Glaze",
+    "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80",
+    "variantType": "Size",
     "variants": [
-      { "id": "cream", "label": "Cream", "inStock": true },
-      { "id": "sage", "label": "Sage", "inStock": true },
-      { "id": "charcoal", "label": "Charcoal", "inStock": true }
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": true },
+      { "id": "xl", "label": "XL", "inStock": true }
     ],
-    "tags": ["ceramic", "mugs"]
+    "tags": ["tshirts", "polo"]
   },
   {
     "id": "p11",
-    "brand": "River Bend",
-    "name": "Relaxed Cotton Trousers",
-    "description": "Wide-leg cotton trousers with an elastic waist — soft structure for slow mornings.",
-    "category": "Apparel",
-    "price": 2499,
-    "mrp": 3499,
-    "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80",
-    "variantType": "Size",
+    "brand": "Kalaa Form",
+    "name": "Statement Hoop Earrings",
+    "description": "Bold gold-tone hoops — bling bar energy for going out.",
+    "category": "Accessories",
+    "price": 599,
+    "mrp": 1299,
+    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80",
+    "variantType": "Finish",
     "variants": [
-      { "id": "28", "label": "28", "inStock": true },
-      { "id": "30", "label": "30", "inStock": true },
-      { "id": "32", "label": "32", "inStock": true },
-      { "id": "34", "label": "34", "inStock": true }
+      { "id": "gold", "label": "Gold", "inStock": true },
+      { "id": "silver", "label": "Silver", "inStock": true }
     ],
-    "tags": ["trousers", "cotton"]
+    "tags": ["jewellery", "bling"]
   },
   {
     "id": "p12",
-    "brand": "Quiet Hour",
-    "name": "Soy Candle — Rain & Cedar",
-    "description": "Slow-burn soy candle with notes of rain-soaked cedar and soft musk. 200g.",
-    "category": "Home",
-    "price": 799,
-    "mrp": 1099,
-    "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&q=80",
-    "variantType": "Scent",
+    "brand": "Lotto",
+    "name": "Autograph Slip-On Sneakers",
+    "description": "Blue slip-on sneakers for travel mode and city walks.",
+    "category": "Footwear",
+    "price": 4499,
+    "mrp": 4999,
+    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=80",
+    "variantType": "UK Size",
     "variants": [
-      { "id": "rain", "label": "Rain & Cedar", "inStock": true },
-      { "id": "jasmine", "label": "Night Jasmine", "inStock": true },
-      { "id": "citrus", "label": "Citrus Grove", "inStock": true }
+      { "id": "uk6", "label": "UK 6", "inStock": true },
+      { "id": "uk7", "label": "UK 7", "inStock": true },
+      { "id": "uk8", "label": "UK 8", "inStock": true },
+      { "id": "uk9", "label": "UK 9", "inStock": true }
     ],
-    "tags": ["candle", "home"]
+    "tags": ["sneakers", "footwear"]
   },
   {
     "id": "p13",
-    "brand": "Aarohi Yoga",
-    "name": "Organic Cotton Yoga Mat",
-    "description": "Natural rubber base with organic cotton cover — grippy, quiet, travel-friendly.",
-    "category": "Wellness",
-    "price": 2799,
-    "mrp": 3999,
-    "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80",
-    "variantType": "Colour",
+    "brand": "Armaf",
+    "name": "Club De Nuit Intense Man 150ml",
+    "description": "Bold masculine parfum — night-out signature scent.",
+    "category": "Beauty",
+    "price": 4800,
+    "mrp": 6000,
+    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80",
+    "variantType": "Size",
     "variants": [
-      { "id": "sand", "label": "Sand", "inStock": true },
-      { "id": "olive", "label": "Olive", "inStock": true },
-      { "id": "slate", "label": "Slate", "inStock": false }
+      { "id": "150ml", "label": "150ml", "inStock": true }
     ],
-    "tags": ["yoga", "mat"]
+    "tags": ["perfume", "men"]
   },
   {
     "id": "p14",
-    "brand": "Coastal Form",
-    "name": "Rattan Desk Lamp",
-    "description": "Warm rattan shade on a solid wood base — soft ambient light for reading corners.",
-    "category": "Home",
-    "price": 3299,
-    "mrp": 4499,
-    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
-    "variantType": "Base",
+    "brand": "Diamondlady",
+    "name": "Tiffany Co-Ord Set",
+    "description": "Matching co-ord set for shaadi season parties and dinners.",
+    "category": "Ethnic",
+    "price": 1999,
+    "mrp": 3000,
+    "image": "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&q=80",
+    "variantType": "Size",
     "variants": [
-      { "id": "teak", "label": "Teak", "inStock": true },
-      { "id": "oak", "label": "Oak", "inStock": true }
+      { "id": "s", "label": "S", "inStock": true },
+      { "id": "m", "label": "M", "inStock": true },
+      { "id": "l", "label": "L", "inStock": false }
     ],
-    "tags": ["lamp", "rattan"]
+    "tags": ["coord", "ethnic"]
   }
 ]

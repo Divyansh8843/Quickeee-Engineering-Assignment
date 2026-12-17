@@ -1,6 +1,8 @@
 # quickeee-shopping-experience
 
-NOVA MARKET — frontend e-commerce assignment for Quickeee.
+Quickeee-branded shopping flow for the Quickeee engineering assignment.
+
+Inspired by [quickeee.com](https://quickeee.com/) — Fashion delivered fast.
 
 ## Quick start
 
@@ -10,6 +12,5 @@ npm install
 npm run dev
 ```
 
-Full documentation, architecture notes, and deploy instructions: [`frontend/README.md`](./frontend/README.md)
-
-Submission materials (screenshots, design write-up, demo script): [`submission/`](./submission/)
+Docs: [`frontend/README.md`](./frontend/README.md)  
+Submission pack: [`submission/`](./submission/)

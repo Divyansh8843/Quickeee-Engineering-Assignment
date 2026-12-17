@@ -120,7 +120,7 @@ export const useCartStore = create<CartState>()(
         get().items.reduce((sum, item) => sum + item.quantity, 0),
     }),
     {
-      name: 'nova-market-cart',
+      name: 'quickeee-cart',
       partialize: (state) => ({ items: state.items }),
     },
   ),

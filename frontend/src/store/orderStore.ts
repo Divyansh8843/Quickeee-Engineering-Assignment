@@ -37,7 +37,7 @@ export const useOrderStore = create<OrderState>()(
       clearLastOrderPointer: () => set({ lastOrderId: null }),
     }),
     {
-      name: 'nova-market-orders',
+      name: 'quickeee-orders',
       partialize: (state) => ({
         orders: state.orders,
         lastOrderId: state.lastOrderId,

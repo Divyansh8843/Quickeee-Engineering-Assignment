@@ -10,8 +10,8 @@ export function Providers({ children }: { children: ReactNode }) {
         toastOptions={{
           className: 'font-sans',
           style: {
-            background: '#1A1714',
-            color: '#FDFBF7',
+            background: '#0A0A0A',
+            color: '#FDE800',
             border: 'none',
           },
         }}

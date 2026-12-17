@@ -1,54 +1,31 @@
-# Design decisions — NOVA MARKET
+# Design decisions — Quickeee
 
 ## Visual direction
 
-NOVA MARKET is framed as a premium Indian lifestyle label: warm cream surfaces, deep charcoal type, and a burnt-coral accent. Display type (Fraunces) carries the brand; DM Sans handles UI chrome. The first viewport of the listing leads with the brand name, one headline, and a short supporting line — then the catalogue — rather than a dashboard of widgets.
+UI is aligned with [quickeee.com](https://quickeee.com/): fashion-first, mobile-native energy, black/white surfaces, and Quickeee’s signature accent yellow `#FDE800`. Typography uses Inter for UI and Poppins for display — matching the live site’s Inter/Poppins stack.
 
-## Architecture
+Brand signals on every screen:
 
-Screens are thin React pages. Domain components live under `components/{products|bag|coupons|checkout|success}`. Business rules sit in `utils/` and are consumed via hooks/stores so Bag, Coupons, Checkout and Success never drift in totals.
+- Official Quickeee logo
+- Delivery-in-minutes messaging
+- SALE / Women / Men / Beauty catalog tabs
+- Footer columns (Shop, Help, Account) + Visa/Mastercard/RuPay/UPI
+- Assignment footer: Made with ❤️ by Divyansh Agrawal
 
-## State management
+## Navbar
 
-Zustand with `persist` stores:
+Sticky header with promo strip, location chip (yellow accent tile + “60 mins”), centered logo, wishlist/bag actions, category tabs, and a full-width “Search for Brands” field — the same hierarchy as quickeee.com.
 
-- **Cart** — items survive refresh (`nova-market-cart`)
-- **Coupon** — applied code only
-- **Checkout** — addresses + selected address (never card/CVV)
-- **Orders** — completed orders for success-page reload safety
+## Hero
 
-Sensitive payment fields stay in ephemeral React state.
+Full-bleed dark hero with brand-first “Quickeee” + “Fashion. Now.”, CTAs, and three lifestyle tiles (Active Energy / Bling Bar / Ethnic Essentials) echoing the site’s discovery carousels.
 
-## Price calculation
+## Architecture / logic
 
-One function: `calculatePriceSummary(items, coupon)`. Delivery threshold uses selling-price subtotal (before coupon). Coupon discounts apply to that subtotal and are capped so they never exceed it.
-
-## Coupon rules
-
-Codes are resolved against `coupons.json`. Validation covers expiry, minimum order, percentage caps, and single-active-coupon. After cart edits, `revalidate` drops invalid coupons automatically.
-
-## Mock payment
-
-`processMockPayment` simulates latency, enforces an in-memory processing lock + idempotency key, and returns synthetic order/transaction IDs. No network payment calls.
-
-## COD threshold
-
-Checked against **final amount payable** (post discounts + delivery). Available when payable **&lt; ₹5,000**.
-
-## Responsiveness
-
-Layouts target 360px–1440px: two-to-four column product grid, bag/checkout stack on small screens with sticky mobile pay bar, side summary on desktop.
-
-## Accessibility
-
-Semantic landmarks, labelled controls, visible focus rings, `aria-*` on dialogs/steppers/radios, and alert text for form errors.
+Unchanged from the assignment architecture: Zustand stores, shared `priceCalculator` / `couponValidator` / `paymentValidator`, mock payment service. Catalogue products were switched to fashion categories (Women, Men, Beauty, Ethnic, Accessories, Footwear) so the store feels like Quickeee.
 
 ## Trade-offs
 
-- Unsplash remote images vs fully local assets (faster to ship; offline risk)
-- No Playwright suite yet (Vitest covers core money/coupon/payment math)
-- Larger JS bundle without route splitting (acceptable for assignment scope)
-
-## With more time
-
-Image optimisation, undo-remove, wishlist, and full E2E recording automation.
+- We mirror Quickeee’s visual language without cloning proprietary page layouts pixel-for-pixel.
+- Product imagery uses Unsplash stand-ins (with fallbacks) rather than CDN catalogue assets.
+- Bottom mobile app nav from quickeee.com is simplified to header + footer for a web assignment flow.

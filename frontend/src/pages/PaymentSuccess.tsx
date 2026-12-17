@@ -58,7 +58,7 @@ export function PaymentSuccess() {
           Order confirmed
         </h1>
         <p className="mt-2 text-charcoal-400">
-          Thank you for shopping with NOVA MARKET. We&apos;ve received your
+          Thank you for shopping with Quickeee. We&apos;ve received your
           payment of {formatCurrency(order.amountPaid)}.
         </p>
       </motion.div>

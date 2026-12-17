@@ -12,6 +12,7 @@
 - [x] Search (nice-to-have, implemented)
 - [x] INR formatting
 - [x] Footer: Made with ❤️ by Divyansh Agrawal
+- [x] Quickeee brand UI (navbar, hero, footer aligned with quickeee.com)
 
 ### Bag
 - [x] Image, name, variant, price, stepper, remove, variant edit

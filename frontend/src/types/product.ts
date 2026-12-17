@@ -1,9 +1,10 @@
 export type ProductCategory =
-  | 'Apparel'
-  | 'Footwear'
-  | 'Home'
+  | 'Women'
+  | 'Men'
+  | 'Beauty'
+  | 'Ethnic'
   | 'Accessories'
-  | 'Wellness'
+  | 'Footwear'
 
 export interface ProductVariant {
   id: string

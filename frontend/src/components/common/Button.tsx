@@ -1,7 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { Loader2 } from 'lucide-react'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'accent'
 type Size = 'sm' | 'md' | 'lg'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -13,14 +13,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-coral-500 text-white hover:bg-coral-600 disabled:bg-coral-300 shadow-soft',
+    'bg-q-black text-white hover:bg-black disabled:bg-zinc-300 shadow-soft',
+  accent:
+    'bg-q-accent text-q-black hover:bg-q-accent-strong disabled:bg-yellow-100 font-semibold',
   secondary:
-    'bg-charcoal-700 text-cream-50 hover:bg-charcoal-800 disabled:bg-charcoal-300',
-  ghost: 'bg-transparent text-charcoal-700 hover:bg-cream-200 disabled:text-charcoal-300',
+    'bg-q-soft text-q-black hover:bg-q-line disabled:text-q-muted',
+  ghost: 'bg-transparent text-q-ink hover:bg-q-soft disabled:text-q-muted',
   outline:
-    'border border-charcoal-700 text-charcoal-700 hover:bg-charcoal-700 hover:text-cream-50 disabled:border-charcoal-200 disabled:text-charcoal-300',
+    'border border-q-black text-q-black hover:bg-q-black hover:text-white disabled:border-q-line disabled:text-q-muted',
   danger:
-    'bg-transparent text-coral-600 hover:bg-coral-50 disabled:text-coral-300',
+    'bg-transparent text-q-sale hover:bg-rose-50 disabled:text-rose-200',
 }
 
 const sizes: Record<Size, string> = {
@@ -48,7 +50,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={[
-          'inline-flex items-center justify-center gap-2 rounded-soft font-medium transition-colors',
+          'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors',
           'disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],

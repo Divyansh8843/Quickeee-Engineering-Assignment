@@ -49,7 +49,7 @@ export const useCouponStore = create<CouponState>()(
       },
     }),
     {
-      name: 'nova-market-coupon',
+      name: 'quickeee-coupon',
       partialize: (state) => ({ appliedCode: state.appliedCode }),
     },
   ),

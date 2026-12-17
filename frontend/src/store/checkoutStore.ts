@@ -58,7 +58,7 @@ export const useCheckoutStore = create<CheckoutState>()(
         }),
     }),
     {
-      name: 'nova-market-checkout',
+      name: 'quickeee-checkout',
       partialize: (state) => ({
         addresses: state.addresses,
         selectedAddressId: state.selectedAddressId,

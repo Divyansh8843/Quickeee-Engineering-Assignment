@@ -4,11 +4,10 @@
 
 @layer base {
   :root {
-    --cream-50: #fdfbf7;
-    --cream-100: #f8f4ec;
-    --charcoal-700: #1a1714;
-    --coral-500: #e05a2b;
-    --focus-ring: #e05a2b;
+    --q-accent: #fde800;
+    --q-black: #0a0a0a;
+    --q-muted: #666666;
+    --focus-ring: #0a0a0a;
   }
 
   html {
@@ -16,16 +15,16 @@
   }
 
   body {
-    @apply bg-cream-50 text-charcoal-700 font-sans antialiased;
+    @apply bg-white text-q-ink font-sans antialiased;
     min-height: 100dvh;
   }
 
   *:focus-visible {
-    @apply outline-none ring-2 ring-coral-500 ring-offset-2 ring-offset-cream-50;
+    @apply outline-none ring-2 ring-q-black ring-offset-2 ring-offset-white;
   }
 
   ::selection {
-    @apply bg-coral-200 text-charcoal-800;
+    @apply bg-q-accent text-q-black;
   }
 }
 
@@ -35,21 +34,25 @@
   }
 
   .section-title {
-    @apply font-display text-display-sm text-charcoal-800 sm:text-display-md;
+    @apply font-display text-display-sm font-semibold text-q-black sm:text-display-md;
   }
 
   .label-caps {
-    @apply text-xs font-medium uppercase tracking-[0.14em] text-charcoal-400;
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-q-muted;
   }
 
   .input-field {
-    @apply w-full rounded-soft border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-charcoal-700
-      placeholder:text-charcoal-300
-      focus:border-coral-400 focus:ring-1 focus:ring-coral-400;
+    @apply w-full rounded-lg border border-q-line bg-white px-3.5 py-2.5 text-sm text-q-ink
+      placeholder:text-q-muted/70
+      focus:border-q-black focus:ring-1 focus:ring-q-black;
   }
 
   .divider {
-    @apply border-t border-cream-300;
+    @apply border-t border-q-line;
+  }
+
+  .q-chip {
+    @apply inline-flex items-center rounded-full bg-q-soft px-3 py-1 text-xs font-medium text-q-ink;
   }
 }
 
