@@ -49,6 +49,14 @@ export function filterAndSortProducts(
     result = result.filter((p) => filters.categories.includes(p.category))
   }
 
+  if (filters.saleOnly) {
+    result = result.filter(
+      (p) =>
+        discountPercent(p.price, p.mrp) >= 40 ||
+        p.tags?.some((t) => t.toLowerCase() === 'sale'),
+    )
+  }
+
   if (filters.minPrice !== null) {
     result = result.filter((p) => p.price >= filters.minPrice!)
   }

@@ -33,13 +33,13 @@ const CATEGORIES: {
     label: 'Bottom Wear',
     category: 'Men',
     image:
-      'https://images.unsplash.com/photo-1542272454315-7f6b180529bd?w=400&q=80',
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80',
   },
   {
     label: 'Shirts',
     category: 'Men',
     image:
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b85?w=400&q=80',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80',
   },
   {
     label: 'Tops',

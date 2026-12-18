@@ -13,6 +13,7 @@ const defaultFilters: ProductFilters = {
   minPrice: null,
   maxPrice: null,
   sort: 'discount-desc',
+  saleOnly: false,
 }
 
 export function useProducts() {
@@ -58,7 +59,8 @@ export function useProducts() {
     filters.search.trim() !== '' ||
     filters.categories.length > 0 ||
     filters.minPrice !== null ||
-    filters.maxPrice !== null
+    filters.maxPrice !== null ||
+    filters.saleOnly
 
   return {
     products,

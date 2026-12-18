@@ -7,6 +7,7 @@ const BANNERS = [
     title: 'Christmas Mega Sale',
     subtitle: 'Up to 60–80% off · Shop your wishlist',
     cta: 'Shop now',
+    tab: 'sale' as const,
     image:
       'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=80',
   },
@@ -16,18 +17,21 @@ const TILES = [
   {
     title: 'Occasion Wear',
     subtitle: 'Weddings, parties, dinners',
+    tab: 'women' as const,
     image:
-      'https://images.unsplash.com/photo-1515372039744-b8f0229ef57f?w=800&q=80',
+      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80',
   },
   {
     title: 'Going Out',
     subtitle: 'Nights out & concerts',
+    tab: 'women' as const,
     image:
       'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80',
   },
   {
     title: 'Travel Mode',
     subtitle: 'Last-minute travel fits',
+    tab: 'men' as const,
     image:
       'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&q=80',
   },
@@ -68,11 +72,14 @@ export function Hero() {
                 <Button
                   variant="accent"
                   size="lg"
-                  onClick={() =>
-                    document
-                      .getElementById('catalogue')
-                      ?.scrollIntoView({ behavior: 'smooth' })
-                  }
+                  onClick={() => {
+                    navigate(`/?tab=${banner.tab}`)
+                    requestAnimationFrame(() => {
+                      document
+                        .getElementById('catalogue')
+                        ?.scrollIntoView({ behavior: 'smooth' })
+                    })
+                  }}
                 >
                   {banner.cta}
                 </Button>
@@ -96,9 +103,14 @@ export function Hero() {
           <motion.button
             key={tile.title}
             type="button"
-            onClick={() =>
-              document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
-            }
+            onClick={() => {
+              navigate(`/?tab=${tile.tab}`)
+              requestAnimationFrame(() => {
+                document
+                  .getElementById('catalogue')
+                  ?.scrollIntoView({ behavior: 'smooth' })
+              })
+            }}
             className="relative aspect-[16/9] overflow-hidden rounded-xl text-left sm:aspect-[5/3]"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useProducts } from '../hooks/useProducts'
 import { useCartStore } from '../store/cartStore'
@@ -9,8 +9,22 @@ import { CategoryStrip } from '../components/products/CategoryStrip'
 import { Hero } from '../components/common/Hero'
 import type { Product, ProductCategory, ProductVariant } from '../types/product'
 
+const TAB_TO_CATEGORY: Record<string, ProductCategory> = {
+  women: 'Women',
+  men: 'Men',
+  beauty: 'Beauty',
+}
+
+function categoryToTab(category: ProductCategory): string | null {
+  if (category === 'Women') return 'women'
+  if (category === 'Men') return 'men'
+  if (category === 'Beauty') return 'beauty'
+  return null
+}
+
 export function ProductListing() {
   const [params] = useSearchParams()
+  const navigate = useNavigate()
   const {
     filtered,
     loading,
@@ -26,8 +40,41 @@ export function ProductListing() {
   const addItem = useCartStore((s) => s.addItem)
 
   useEffect(() => {
-    const q = params.get('q')
-    if (q) updateFilters({ search: q })
+    const q = params.get('q')?.trim() ?? ''
+    const tab = (params.get('tab') ?? '').toLowerCase()
+    const categoryParam = params.get('category') as ProductCategory | null
+
+    if (q) {
+      updateFilters({ search: q, categories: [], saleOnly: false })
+      return
+    }
+
+    if (categoryParam) {
+      updateFilters({
+        search: '',
+        categories: [categoryParam],
+        saleOnly: false,
+      })
+      return
+    }
+
+    if (tab === 'sale' || (!tab && !categoryParam)) {
+      updateFilters({
+        search: '',
+        categories: [],
+        saleOnly: true,
+        sort: 'discount-desc',
+      })
+      return
+    }
+
+    const category = TAB_TO_CATEGORY[tab]
+    if (category) {
+      updateFilters({ search: '', categories: [category], saleOnly: false })
+      return
+    }
+
+    updateFilters({ search: '', categories: [], saleOnly: false })
   }, [params, updateFilters])
 
   const handleAddToBag = (product: Product, variant: ProductVariant) => {
@@ -36,11 +83,36 @@ export function ProductListing() {
   }
 
   const handleCategory = (category: ProductCategory) => {
-    const already = filters.categories.includes(category)
-    updateFilters({
-      categories: already ? [] : [category],
+    const tab = categoryToTab(category)
+    if (tab) {
+      navigate(`/?tab=${tab}`)
+    } else {
+      navigate(`/?category=${encodeURIComponent(category)}`)
+    }
+    requestAnimationFrame(() => {
+      document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
     })
-    document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleClear = () => {
+    clearFilters()
+    navigate('/?tab=sale')
+  }
+
+  const onFilterChange = (patch: Partial<typeof filters>) => {
+    updateFilters(patch)
+    if (patch.categories) {
+      if (patch.categories.length === 1) {
+        const tab = categoryToTab(patch.categories[0])
+        if (tab) navigate(`/?tab=${tab}`)
+      } else if (patch.categories.length === 0) {
+        navigate('/?tab=sale')
+      }
+    }
+    if (patch.search !== undefined) {
+      const q = patch.search.trim()
+      navigate(q ? `/?q=${encodeURIComponent(q)}` : '/?tab=sale')
+    }
   }
 
   return (
@@ -52,9 +124,19 @@ export function ProductListing() {
         <div className="page-shell py-8 sm:py-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="label-caps">Trending</p>
+              <p className="label-caps">
+                {filters.saleOnly
+                  ? 'Sale'
+                  : filters.categories[0] ?? 'Trending'}
+              </p>
               <h2 className="mt-1 font-display text-xl font-semibold uppercase tracking-wide text-q-black sm:text-2xl">
-                Trending near you
+                {filters.search
+                  ? `Results for "${filters.search}"`
+                  : filters.saleOnly
+                    ? 'Up to 60-80% off'
+                    : filters.categories[0]
+                      ? `Shop ${filters.categories[0]}`
+                      : 'Trending near you'}
               </h2>
             </div>
             <p className="text-sm text-q-muted">
@@ -67,8 +149,8 @@ export function ProductListing() {
               filters={filters}
               categories={categories}
               priceRange={priceRange}
-              onChange={updateFilters}
-              onClear={clearFilters}
+              onChange={onFilterChange}
+              onClear={handleClear}
               hasActiveFilters={hasActiveFilters}
               resultCount={filtered.length}
             />
@@ -84,7 +166,7 @@ export function ProductListing() {
             products={filtered}
             loading={loading}
             onAddToBag={handleAddToBag}
-            onClearFilters={clearFilters}
+            onClearFilters={handleClear}
             hasFilters={hasActiveFilters}
           />
         </div>

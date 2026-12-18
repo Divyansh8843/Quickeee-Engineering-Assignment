@@ -19,13 +19,13 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
       {icon && (
-        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-cream-200 text-charcoal-400">
+        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-q-soft text-q-muted">
           {icon}
         </div>
       )}
-      <h2 className="font-display text-xl text-charcoal-800">{title}</h2>
+      <h2 className="font-display text-xl text-q-black">{title}</h2>
       {description && (
-        <p className="mt-2 max-w-sm text-sm text-charcoal-400">{description}</p>
+        <p className="mt-2 max-w-sm text-sm text-q-muted">{description}</p>
       )}
       {actionLabel && onAction && (
         <Button className="mt-6" onClick={onAction}>

@@ -2,7 +2,7 @@
 
 Frontend e-commerce flow built for the **Quickeee Software Development Intern Engineering Assignment**, styled to match [quickeee.com](https://quickeee.com/) — *Fashion delivered fast*.
 
-**Live deployment:** _Add your Vercel URL after deploying_
+**Live deployment:** https://quickeee-assignment-phi.vercel.app
 
 ---
 

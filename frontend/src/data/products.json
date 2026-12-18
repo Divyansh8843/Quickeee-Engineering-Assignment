@@ -25,7 +25,7 @@
     "category": "Men",
     "price": 899,
     "mrp": 1899,
-    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b85?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&q=80",
     "variantType": "Size",
     "variants": [
       { "id": "s", "label": "S", "inStock": true },
@@ -61,7 +61,7 @@
     "category": "Men",
     "price": 849,
     "mrp": 2399,
-    "image": "https://images.unsplash.com/photo-1542272454315-7f6b180529bd?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80",
     "variantType": "Waist",
     "variants": [
       { "id": "30", "label": "30", "inStock": true },
@@ -230,7 +230,7 @@
     "category": "Ethnic",
     "price": 1999,
     "mrp": 3000,
-    "image": "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&q=80",
+    "image": "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=800&q=80",
     "variantType": "Size",
     "variants": [
       { "id": "s", "label": "S", "inStock": true },

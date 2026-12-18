@@ -44,8 +44,10 @@ export function Footer() {
           </div>
 
           <FooterCol title="Shop">
-            <FooterLink to="/">All categories</FooterLink>
-            <FooterLink to="/">Search</FooterLink>
+            <FooterLink to="/?tab=sale">Sale</FooterLink>
+            <FooterLink to="/?tab=women">Women</FooterLink>
+            <FooterLink to="/?tab=men">Men</FooterLink>
+            <FooterLink to="/?tab=beauty">Beauty</FooterLink>
             <FooterLink to="/coupons">Coupons</FooterLink>
           </FooterCol>
 
@@ -67,6 +69,7 @@ export function Footer() {
             </a>
             <span className="text-sm text-white/55">Help &amp; support</span>
             <span className="text-sm text-white/55">Legal &amp; grievance</span>
+            <FooterLink to="/wishlist">Wishlist</FooterLink>
             <FooterLink to="/bag">My bag</FooterLink>
           </FooterCol>
         </div>

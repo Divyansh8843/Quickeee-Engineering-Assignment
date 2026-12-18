@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { Heart } from 'lucide-react'
 import { motion } from 'motion/react'
+import { toast } from 'sonner'
 import type { Product, ProductVariant } from '../../types/product'
 import { formatCurrency, discountPercent } from '../../utils/formatCurrency'
 import { FALLBACK_IMAGE } from '../../services/productService'
+import { useWishlistStore } from '../../store/wishlistStore'
 import { Button } from '../common/Button'
 import { VariantSelector } from './VariantSelector'
 
@@ -16,6 +19,8 @@ export function ProductCard({ product, onAddToBag, index = 0 }: ProductCardProps
   const [imgError, setImgError] = useState(false)
   const [selecting, setSelecting] = useState(false)
   const discount = discountPercent(product.price, product.mrp)
+  const wished = useWishlistStore((s) => s.ids.includes(product.id))
+  const toggleWish = useWishlistStore((s) => s.toggle)
 
   const handleQuickAdd = () => {
     const inStock = product.variants.filter((v) => v.inStock)
@@ -24,6 +29,13 @@ export function ProductCard({ product, onAddToBag, index = 0 }: ProductCardProps
       return
     }
     setSelecting(true)
+  }
+
+  const handleWish = () => {
+    toggleWish(product)
+    toast.success(
+      wished ? 'Removed from wishlist' : 'Saved to wishlist',
+    )
   }
 
   return (
@@ -47,6 +59,18 @@ export function ProductCard({ product, onAddToBag, index = 0 }: ProductCardProps
               {discount}% off
             </span>
           )}
+          <button
+            type="button"
+            onClick={handleWish}
+            className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-q-ink shadow-soft transition hover:scale-105"
+            aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
+            aria-pressed={wished}
+          >
+            <Heart
+              className={['h-4 w-4', wished ? 'fill-q-sale text-q-sale' : ''].join(' ')}
+              strokeWidth={1.75}
+            />
+          </button>
           <span className="absolute bottom-2 left-2 rounded bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-q-black shadow-soft">
             Try &amp; Buy
           </span>

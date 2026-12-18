@@ -35,4 +35,6 @@ export interface ProductFilters {
   minPrice: number | null
   maxPrice: number | null
   sort: SortOption
+  /** SALE tab — high-discount or tagged sale items */
+  saleOnly: boolean
 }

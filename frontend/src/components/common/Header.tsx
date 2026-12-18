@@ -1,7 +1,15 @@
-import { useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Heart, MapPin, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { toast } from 'sonner'
 import { useCartStore } from '../../store/cartStore'
+import { useWishlistStore } from '../../store/wishlistStore'
+import {
+  DELIVERY_LOCATIONS,
+  useLocationStore,
+} from '../../store/locationStore'
+import { Modal } from './Modal'
+import { Button } from './Button'
 
 const CATEGORY_TABS = [
   { id: 'sale', label: 'Sale', accent: true },
@@ -10,49 +18,84 @@ const CATEGORY_TABS = [
   { id: 'beauty', label: 'Beauty' },
 ] as const
 
+export type CatalogTab = (typeof CATEGORY_TABS)[number]['id']
+
 export function Header() {
   const itemCount = useCartStore((s) =>
     s.items.reduce((sum, item) => sum + item.quantity, 0),
   )
+  const wishlistCount = useWishlistStore((s) => s.ids.length)
+  const deliveryLocation = useLocationStore((s) => s.location)
+  const setDeliveryLocation = useLocationStore((s) => s.setLocation)
+
   const location = useLocation()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [activeTab, setActiveTab] = useState<string>('sale')
+  const [query, setQuery] = useState(() => params.get('q') ?? '')
+  const [locationOpen, setLocationOpen] = useState(false)
   const hideChrome = location.pathname.startsWith('/success')
+
+  const activeTab = (
+    params.get('tab') ??
+    (location.pathname === '/' && !params.get('q') ? 'sale' : '')
+  ).toLowerCase()
+
+  useEffect(() => {
+    setQuery(params.get('q') ?? '')
+  }, [params])
+
+  const goCatalog = (tab: CatalogTab) => {
+    const next = new URLSearchParams()
+    next.set('tab', tab)
+    navigate(`/?${next.toString()}`)
+    setMobileOpen(false)
+    requestAnimationFrame(() => {
+      document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault()
     const q = query.trim()
-    navigate(q ? `/?q=${encodeURIComponent(q)}` : '/')
+    const next = new URLSearchParams()
+    if (q) next.set('q', q)
+    else next.set('tab', 'sale')
+    navigate(q ? `/?${next.toString()}` : '/?tab=sale')
     setMobileOpen(false)
+    requestAnimationFrame(() => {
+      document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }
+
+  const pickLocation = (city: string) => {
+    setDeliveryLocation(city)
+    setLocationOpen(false)
+    toast.success(`Delivering to ${city} · ~60 mins`)
   }
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-soft">
-      {/* Promo strip */}
-      <div className="bg-q-black px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">
-        <span className="text-q-accent">50% off</span> on your first order! ·
-        Fashion delivered in 60 mins
-      </div>
-
       <div className="page-shell">
-        {/* Top row */}
         <div className="relative flex h-14 items-center justify-between gap-3 sm:h-[60px]">
           <button
             type="button"
             className="flex min-w-0 max-w-[42%] items-center gap-2 text-left"
-            aria-label="Delivery location"
+            aria-label="Select delivery location"
+            onClick={() => setLocationOpen(true)}
           >
             <span className="flex h-[42px] w-[42px] shrink-0 flex-col items-center justify-center rounded-[10px] bg-q-accent sm:h-[52px] sm:w-[52px]">
-              <MapPin className="h-4 w-4 text-q-black sm:h-5 sm:w-5" strokeWidth={2.25} />
+              <MapPin
+                className="h-4 w-4 text-q-black sm:h-5 sm:w-5"
+                strokeWidth={2.25}
+              />
             </span>
             <span className="hidden min-w-0 sm:block">
               <span className="block text-[10px] font-medium text-q-muted">
                 Deliver to
               </span>
               <span className="block truncate text-sm font-semibold text-q-black">
-                Select location
+                {deliveryLocation ?? 'Select location'}
               </span>
               <span className="block text-[11px] font-medium text-q-muted">
                 Delivery in 60 mins
@@ -61,7 +104,7 @@ export function Header() {
           </button>
 
           <Link
-            to="/"
+            to="/?tab=sale"
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             aria-label="Quickeee home"
           >
@@ -74,13 +117,24 @@ export function Header() {
 
           <div className="flex items-center gap-0.5 sm:gap-1">
             {!hideChrome && (
-              <button
-                type="button"
-                className="hidden rounded-lg p-2.5 text-q-ink hover:bg-q-soft md:inline-flex"
-                aria-label="Wishlist"
+              <Link
+                to="/wishlist"
+                className="relative inline-flex rounded-lg p-2.5 text-q-ink hover:bg-q-soft"
+                aria-label={`Wishlist, ${wishlistCount} items`}
               >
-                <Heart className="h-5 w-5" strokeWidth={1.75} />
-              </button>
+                <Heart
+                  className={[
+                    'h-5 w-5',
+                    wishlistCount > 0 ? 'fill-q-sale text-q-sale' : '',
+                  ].join(' ')}
+                  strokeWidth={1.75}
+                />
+                {wishlistCount > 0 && (
+                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-q-black px-1 text-[9px] font-bold text-q-accent">
+                    {wishlistCount > 99 ? '99+' : wishlistCount}
+                  </span>
+                )}
+              </Link>
             )}
 
             <Link
@@ -111,38 +165,34 @@ export function Header() {
 
         {!hideChrome && (
           <>
-            {/* SALE / Women / Men / Beauty */}
             <nav
               className="flex items-center justify-center gap-7 border-t border-q-line py-2.5 sm:gap-12"
               aria-label="Catalog"
               role="tablist"
             >
-              {CATEGORY_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id)
-                    navigate('/')
-                  }}
-                  className={[
-                    'text-xs font-bold uppercase tracking-[0.08em] sm:text-sm',
-                    activeTab === tab.id
-                      ? 'text-q-black'
-                      : 'text-[#666666] hover:text-q-black',
-                    'accent' in tab && tab.accent && activeTab === tab.id
-                      ? 'underline decoration-q-accent decoration-2 underline-offset-8'
-                      : '',
-                  ].join(' ')}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              {CATEGORY_TABS.map((tab) => {
+                const selected = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => goCatalog(tab.id)}
+                    className={[
+                      'text-xs font-bold uppercase tracking-[0.08em] sm:text-sm',
+                      selected ? 'text-q-black' : 'text-[#666666] hover:text-q-black',
+                      'accent' in tab && tab.accent && selected
+                        ? 'underline decoration-q-accent decoration-2 underline-offset-8'
+                        : '',
+                    ].join(' ')}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
             </nav>
 
-            {/* Search for Brands — prominent like quickeee.com */}
             <form
               onSubmit={onSearch}
               className="border-t border-q-line pb-3 pt-2.5"
@@ -170,24 +220,84 @@ export function Header() {
       {mobileOpen && !hideChrome && (
         <div className="border-t border-q-line bg-white px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
-            {[
-              { to: '/', label: 'Shop' },
-              { to: '/bag', label: 'Bag' },
-              { to: '/coupons', label: 'Coupons' },
-              { to: '/checkout', label: 'Checkout' },
-            ].map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-q-soft"
-                onClick={() => setMobileOpen(false)}
+            {CATEGORY_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className="rounded-lg px-3 py-2.5 text-left text-sm font-medium uppercase hover:bg-q-soft"
+                onClick={() => goCatalog(tab.id)}
               >
-                {item.label}
-              </Link>
+                {tab.label}
+              </button>
             ))}
+            <Link
+              to="/wishlist"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-q-soft"
+              onClick={() => setMobileOpen(false)}
+            >
+              Wishlist
+            </Link>
+            <Link
+              to="/bag"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-q-soft"
+              onClick={() => setMobileOpen(false)}
+            >
+              Bag
+            </Link>
+            <Link
+              to="/coupons"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-q-soft"
+              onClick={() => setMobileOpen(false)}
+            >
+              Coupons
+            </Link>
           </nav>
         </div>
       )}
+
+      <Modal
+        open={locationOpen}
+        onClose={() => setLocationOpen(false)}
+        title="Select your location"
+        size="sm"
+      >
+        <p className="mb-4 text-sm text-q-muted">
+          For an exact delivery time, set your location. Fashion delivered in 60
+          mins.
+        </p>
+        <ul className="space-y-2">
+          {DELIVERY_LOCATIONS.map((city) => (
+            <li key={city}>
+              <button
+                type="button"
+                onClick={() => pickLocation(city)}
+                className={[
+                  'flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-semibold transition',
+                  deliveryLocation === city
+                    ? 'border-q-black bg-q-soft'
+                    : 'border-q-line hover:border-q-black',
+                ].join(' ')}
+              >
+                {city}
+                {deliveryLocation === city && (
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-q-muted">
+                    Selected
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4">
+          <Button
+            fullWidth
+            variant="outline"
+            onClick={() => setLocationOpen(false)}
+          >
+            Close
+          </Button>
+        </div>
+      </Modal>
     </header>
   )
 }

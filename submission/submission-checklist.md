@@ -12,11 +12,10 @@
 - [x] Search (nice-to-have, implemented)
 - [x] INR formatting
 - [x] Footer: Made with ❤️ by Divyansh Agrawal
-- [x] Quickeee brand UI (navbar, hero, footer aligned with quickeee.com)
+- [x] Quickeee brand UI
 
 ### Bag
 - [x] Image, name, variant, price, stepper, remove, variant edit
-- [x] Distinct lines per variant
 - [x] MRP / product discount / coupon / delivery / payable
 - [x] Free delivery ≥ ₹999 else ₹49 + “Add ₹X more…”
 - [x] Coupon link + remove
@@ -44,11 +43,10 @@
 - [x] Animation + order ID, amount, method, date/time
 - [x] Items + estimated delivery
 - [x] Continue shopping clears bag/coupon, keeps order
-- [x] Refresh does not recreate order
 
 ### Cross-cutting
 - [x] Totals in sync
-- [x] Responsive intent 360–1440
+- [x] Responsive 360–1440
 - [x] Basic a11y
 - [x] Sensible structure
 
@@ -57,12 +55,12 @@
 - [x] README with setup + stack
 - [x] design-decisions.md
 - [x] demo-script.md
-- [x] Screenshots in `submission/screenshots/`
-- [ ] Public GitHub repo `quickeee-shopping-experience`
-- [ ] Live Vercel URL
-- [ ] 1–2 min screen recording (use `demo-script.md`)
+- [x] Screenshots desktop + mobile (`submission/screenshots/`)
+- [x] Live URL: https://quickeee-assignment-phi.vercel.app
+- [ ] GitHub repo set to **Public** (you must flip visibility)
+- [ ] Demo video uploaded + link pasted into reply (`demo-flow.webm` or Loom)
 
-## Commands verified locally
-- [x] `npm run build` — success
-- [x] `npm run test` — 18 passed
-- [x] `npm run screenshots` — 5 PNGs captured
+## Verified
+- [x] Live app loads (14 products, full flow)
+- [x] Vercel Deployment Protection (SSO) disabled for public access
+- [x] `npm run build` / `npm run test` (18 passed locally earlier)
