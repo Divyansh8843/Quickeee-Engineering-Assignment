@@ -2,101 +2,126 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Button } from './Button'
 
+const BANNERS = [
+  {
+    title: 'Christmas Mega Sale',
+    subtitle: 'Up to 60–80% off · Shop your wishlist',
+    cta: 'Shop now',
+    image:
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=80',
+  },
+]
+
 const TILES = [
   {
-    title: 'Active Energy',
+    title: 'Occasion Wear',
+    subtitle: 'Weddings, parties, dinners',
     image:
-      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=80',
+      'https://images.unsplash.com/photo-1515372039744-b8f0229ef57f?w=800&q=80',
   },
   {
-    title: 'Bling Bar',
+    title: 'Going Out',
+    subtitle: 'Nights out & concerts',
     image:
-      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=80',
+      'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80',
   },
   {
-    title: 'Ethnic Essentials',
+    title: 'Travel Mode',
+    subtitle: 'Last-minute travel fits',
     image:
-      'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=80',
+      'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&q=80',
   },
 ]
 
 export function Hero() {
   const navigate = useNavigate()
+  const banner = BANNERS[0]
 
   return (
-    <section className="relative overflow-hidden bg-q-black text-white">
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            'url(https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=80)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-        aria-hidden
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/40" aria-hidden />
-
-      <div className="page-shell relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-        >
-          <p className="inline-flex items-center rounded-full bg-q-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-q-black">
-            Fashion. Now.
-          </p>
-          <h1 className="mt-4 font-display text-display-md font-bold tracking-tight text-white sm:text-display-lg lg:text-display-xl">
-            Quickeee
-          </h1>
-          <p className="mt-3 max-w-md text-base text-white/80 sm:text-lg">
-            Fashion delivered fast. Shop the brands you love, try at home, and
-            keep only what fits — from listing to payment in one smooth flow.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button variant="accent" size="lg" onClick={() => {
-              document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
-            }}>
-              Shop now
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-white text-white hover:bg-white hover:text-q-black"
-              onClick={() => navigate('/coupons')}
+    <section className="bg-white">
+      {/* Mega sale banner — quickeee.com style */}
+      <div className="relative overflow-hidden">
+        <div className="relative min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
+          <img
+            src={banner.image}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+          <div className="page-shell relative flex h-full min-h-[280px] flex-col justify-end py-10 sm:min-h-[360px] lg:min-h-[420px]">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="max-w-xl"
             >
-              View coupons
-            </Button>
+              <p className="inline-flex rounded-full bg-q-accent px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-q-black">
+                Fashion. Now.
+              </p>
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                {banner.title}
+              </h1>
+              <p className="mt-2 text-base text-white/80 sm:text-lg">
+                {banner.subtitle}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button
+                  variant="accent"
+                  size="lg"
+                  onClick={() =>
+                    document
+                      .getElementById('catalogue')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                >
+                  {banner.cta}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-white text-white hover:bg-white hover:text-q-black"
+                  onClick={() => navigate('/coupons')}
+                >
+                  View coupons
+                </Button>
+              </div>
+            </motion.div>
           </div>
-          <p className="mt-5 text-sm text-white/60">
-            Delivery in ~60 mins · Visa · Mastercard · RuPay · UPI
-          </p>
-        </motion.div>
+        </div>
+      </div>
 
-        <motion.div
-          className="grid grid-cols-3 gap-2 sm:gap-3"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          {TILES.map((tile) => (
-            <article
-              key={tile.title}
-              className="relative aspect-[3/4] overflow-hidden rounded-xl"
-            >
-              <img
-                src={tile.image}
-                alt={tile.title}
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <p className="absolute inset-x-0 bottom-3 text-center text-[11px] font-semibold text-q-accent sm:text-xs">
+      {/* Mood tiles */}
+      <div className="page-shell grid gap-3 py-5 sm:grid-cols-3 sm:py-6">
+        {TILES.map((tile, i) => (
+          <motion.button
+            key={tile.title}
+            type="button"
+            onClick={() =>
+              document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
+            }
+            className="relative aspect-[16/9] overflow-hidden rounded-xl text-left sm:aspect-[5/3]"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 + i * 0.05 }}
+          >
+            <img
+              src={tile.image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+              <p className="font-display text-sm font-semibold text-q-accent sm:text-base">
                 {tile.title}
               </p>
-            </article>
-          ))}
-        </motion.div>
+              <p className="mt-0.5 text-xs text-white/80">{tile.subtitle}</p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-white">
+                Shop now
+              </p>
+            </div>
+          </motion.button>
+        ))}
       </div>
     </section>
   )

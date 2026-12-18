@@ -7,18 +7,20 @@ UI is aligned with [quickeee.com](https://quickeee.com/): fashion-first, mobile-
 Brand signals on every screen:
 
 - Official Quickeee logo
-- Delivery-in-minutes messaging
+- Delivery-in-minutes messaging + first-order promo strip
 - SALE / Women / Men / Beauty catalog tabs
-- Footer columns (Shop, Help, Account) + Visa/Mastercard/RuPay/UPI
+- Prominent “Search for Brands” bar
+- Shop-by-category circular strip
+- **Dark footer** (Shop / Help / Company) + Visa/Mastercard/RuPay/UPI
 - Assignment footer: Made with ❤️ by Divyansh Agrawal
 
 ## Navbar
 
-Sticky header with promo strip, location chip (yellow accent tile + “60 mins”), centered logo, wishlist/bag actions, category tabs, and a full-width “Search for Brands” field — the same hierarchy as quickeee.com.
+Sticky header with black promo strip, yellow location chip (“Delivery in 60 mins”), centered logo, wishlist/bag, SALE·Women·Men·Beauty tabs, and a full-width grey “Search for Brands” field — same hierarchy as quickeee.com.
 
 ## Hero
 
-Full-bleed dark hero with brand-first “Quickeee” + “Fashion. Now.”, CTAs, and three lifestyle tiles (Active Energy / Bling Bar / Ethnic Essentials) echoing the site’s discovery carousels.
+Mega-sale banner with Fashion. Now. badge + occasion / going-out / travel mood tiles, then circular category strip (Dresses, Ethnic, Jewellery, Perfumes…).
 
 ## Architecture / logic
 
