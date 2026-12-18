@@ -13,7 +13,7 @@ A client-side shopping app that takes you from **browse → bag → coupons → 
 ![Zustand](https://img.shields.io/badge/state-Zustand-FF6B00)
 ![Tests](https://img.shields.io/badge/tests-18%20passing-23866a)
 
-<img src="submission/screenshots/01-product-listing-desktop.png" alt="Quickeee product listing — Fashion. Now." width="900" />
+<img src="submission/screenshots/Hero Screen.png" alt="Quickeee product listing — Fashion. Now." width="900" />
 
 **Live:** [quickeee-assignment-phi.vercel.app](https://quickeee-assignment-phi.vercel.app)  
 **Repo:** [Divyansh8843/Quickeee-Engineering-Assignment](https://github.com/Divyansh8843/Quickeee-Engineering-Assignment)
